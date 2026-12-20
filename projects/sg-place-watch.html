@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <title>SG Place Watch | Aryan Kumar Sinha</title>
+  <meta name="description" content="I built a review tool that flags businesses in Singapore that may have opened or closed since their last OpenStreetMap update.">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/projects.css">
+</head>
+<body>
+  <nav class="case-nav" aria-label="Portfolio">
+    <a class="nav-logo" href="../index.html">Aryan Kumar Sinha</a>
+    <a class="back-link" href="../index.html#projects"><span aria-hidden="true">←</span> Projects</a>
+    <button class="theme-toggle" aria-label="Dark mode" title="Toggle theme"></button>
+  </nav>
+
+  <main>
+    <header class="case-hero">
+      <div>
+        <p class="case-topic">Geospatial analysis</p>
+        <h1>SG Place Watch</h1>
+        <p class="case-summary">I built a review tool that flags businesses in Singapore that may have opened or closed since their last OpenStreetMap update.</p>
+        <ul class="pc-tags" aria-label="Tools and techniques">
+          <li>Python</li>
+          <li>SQLite</li>
+          <li>RAG</li>
+          <li>GeoJSON</li>
+          <li>Flask</li>
+        </ul>
+      </div>
+      <img class="case-art" src="../assets/images/sg-place-watch.svg" alt="" width="360" height="240">
+    </header>
+
+    <div class="case-content">
+      <section>
+        <h2>The problem</h2>
+        <p>A café can disappear from a delivery app and still be open. The challenge was deciding when a missing listing justified a map change and when to wait for more evidence.</p>
+        <h2>My approach</h2>
+        <p>I matched business names and addresses across government registries, commercial listings and OpenStreetMap. A multilingual text pipeline identifies opening and closure announcements in four languages.</p>
+        <p>For possible closures, I stored past observations in SQLite. The system retrieves that history to check new evidence and holds uncertain cases for review. A Flask dashboard shows what influenced each decision and lets reviewers export GeoJSON.</p>
+      </section>
+      <section class="case-result">
+        <h2>Result</h2>
+        <p>The system processed <strong>3,500+ locations per run</strong> across ten categories and flagged more than 340 high-confidence map updates for review.</p>
+        <a class="case-source" href="https://github.com/patermars/SG-PWatch" target="_blank" rel="noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
+    <a class="back-link" href="../index.html#projects"><span aria-hidden="true">←</span> Back to projects</a>
+  </main>
+</body>
+</html>

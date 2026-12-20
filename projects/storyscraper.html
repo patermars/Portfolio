@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <title>StoryScraper | Aryan Kumar Sinha</title>
+  <meta name="description" content="I built a small web app that schedules Instagram Story downloads and organizes the files by date and account.">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/projects.css">
+</head>
+<body>
+  <nav class="case-nav" aria-label="Portfolio">
+    <a class="nav-logo" href="../index.html">Aryan Kumar Sinha</a>
+    <a class="back-link" href="../index.html#projects"><span aria-hidden="true">←</span> Projects</a>
+    <button class="theme-toggle" aria-label="Dark mode" title="Toggle theme"></button>
+  </nav>
+
+  <main>
+    <header class="case-hero">
+      <div>
+        <p class="case-topic">Browser automation</p>
+        <h1>StoryScraper</h1>
+        <p class="case-summary">I built a small web app that schedules Instagram Story downloads and organizes the files by date and account.</p>
+        <ul class="pc-tags" aria-label="Tools and techniques">
+          <li>Python</li>
+          <li>Flask</li>
+          <li>Playwright</li>
+        </ul>
+      </div>
+      <img class="case-art" src="../assets/images/storyscraper.svg" alt="" width="360" height="240">
+    </header>
+
+    <div class="case-content">
+      <section>
+        <h2>The problem</h2>
+        <p>Archiving Stories across several accounts meant revisiting the same pages throughout the day. Once downloads accumulated, it was easy to lose track of which account a file came from.</p>
+        <h2>My approach</h2>
+        <p>I built a Flask form for entering usernames or uploading a list and setting the interval between checks. A Python worker uses Playwright to visit a third-party Story downloader for each account.</p>
+        <p>The worker creates a folder for the day and a subfolder for each username, so the archive keeps its structure as new files arrive.</p>
+      </section>
+      <section class="case-result">
+        <h2>Result</h2>
+        <p>One schedule handles <strong>multiple accounts</strong>. Each download goes straight into its account folder. The workflow depends on the external downloader, so changes to its interface can interrupt a run.</p>
+        <a class="case-source" href="https://github.com/patermars/StoryScraper" target="_blank" rel="noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
+    <a class="back-link" href="../index.html#projects"><span aria-hidden="true">←</span> Back to projects</a>
+  </main>
+</body>
+</html>

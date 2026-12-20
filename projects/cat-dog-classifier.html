@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <title>Cat vs Dog CNN Classifier | Aryan Kumar Sinha</title>
+  <meta name="description" content="For my first deep learning project, I trained a convolutional neural network to tell cats from dogs and tracked how well it handled unfamiliar photos.">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/projects.css">
+</head>
+<body>
+  <nav class="case-nav" aria-label="Portfolio">
+    <a class="nav-logo" href="../index.html">Aryan Kumar Sinha</a>
+    <a class="back-link" href="../index.html#projects"><span aria-hidden="true">←</span> Projects</a>
+    <button class="theme-toggle" aria-label="Dark mode" title="Toggle theme"></button>
+  </nav>
+
+  <main>
+    <header class="case-hero">
+      <div>
+        <p class="case-topic">Computer vision</p>
+        <h1>Cat vs Dog CNN Classifier</h1>
+        <p class="case-summary">For my first deep learning project, I trained a convolutional neural network to tell cats from dogs and tracked how well it handled unfamiliar photos.</p>
+        <ul class="pc-tags" aria-label="Tools and techniques">
+          <li>TensorFlow</li>
+          <li>Keras</li>
+          <li>OpenCV</li>
+          <li>Google Colab</li>
+        </ul>
+      </div>
+      <img class="case-art" src="../assets/images/cat-dog-classifier.svg" alt="" width="360" height="240">
+    </header>
+
+    <div class="case-content">
+      <section>
+        <h2>The problem</h2>
+        <p>My first model kept improving on its training photos even as its validation loss climbed. I wanted to see whether changing the network would help it generalize.</p>
+        <h2>My approach</h2>
+        <p>I resized images from Kaggle’s Dogs vs. Cats dataset to 256 × 256 pixels and scaled the pixel values. My first Keras model used three convolution and pooling stages followed by a binary classifier.</p>
+        <p>I added batch normalization and dropout to a second version. For both runs, I used early stopping to keep the weights from the epoch with the lowest validation loss.</p>
+      </section>
+      <section class="case-result">
+        <h2>Result</h2>
+        <p>At the selected checkpoints, validation accuracy rose from <strong>76.54% to 77.14%</strong>. The second model later reached 81.28% accuracy, but its higher validation loss kept that epoch from being selected.</p>
+        <a class="case-source" href="https://github.com/patermars/Cat-or-Dog-Image-Classification-Using-CNN-DL-" target="_blank" rel="noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
+    <a class="back-link" href="../index.html#projects"><span aria-hidden="true">←</span> Back to projects</a>
+  </main>
+</body>
+</html>

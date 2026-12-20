@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" fill="none" stroke="#173d32" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="50" y="50" width="270" height="150" rx="16" fill="#173d32"/>
+  <rect x="43" y="43" width="270" height="150" rx="16" fill="#fffdf4"/>
+  <path d="M178 43v150" stroke-dasharray="5 7"/>
+  <path d="M76 107l-3-30 27 15q11-3 22 0l26-15-2 30q13 17 3 35-10 15-38 15t-38-15q-10-18 3-35Z" fill="#ffc464"/>
+  <path d="M95 117v5m32-5v5m-21 9h10l-5 5Zm-5 10q6 4 10-4 4 8 10 4m-38-8-22-4m23 10-22 4m77-10 22-4m-23 10 22 4"/>
+  <path d="M100 92l2 9m9-10v12m11-11-2 9"/>
+  <path d="M205 117q1-35 40-35t40 35v9q0 31-40 31t-40-31Z" fill="#b5e6aa"/>
+  <path fill="#55bd7a" d="M221 97q-7 43-24 38-15-5-4-27 13-27 28-21Zm48 0q7 43 24 38 15-5 4-27-13-27-28-21Z"/>
+  <ellipse cx="245" cy="140" rx="21" ry="17" fill="#fffdf4"/>
+  <path d="M233 126q-2-4 12-4t12 4q-3 9-12 10-9-1-12-10Z" fill="#173d32"/>
+  <path d="M231 112v5m28-5v5m-23 27q6 3 9-5 3 8 9 5"/>
+  <path stroke="#398f58" stroke-width="4" d="M57 79V58h21m200 0h21v21M57 157v21h21m200 0h21v-21"/>
+</svg>

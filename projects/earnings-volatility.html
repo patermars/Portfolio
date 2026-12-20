@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <title>Earnings Call Volatility Prediction | Aryan Kumar Sinha</title>
+  <meta name="description" content="I tested whether the way executives speak on earnings calls helps predict how much a stock will fluctuate after the call.">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/projects.css">
+</head>
+<body>
+  <nav class="case-nav" aria-label="Portfolio">
+    <a class="nav-logo" href="../index.html">Aryan Kumar Sinha</a>
+    <a class="back-link" href="../index.html#projects"><span aria-hidden="true">←</span> Projects</a>
+    <button class="theme-toggle" aria-label="Dark mode" title="Toggle theme"></button>
+  </nav>
+
+  <main>
+    <header class="case-hero">
+      <div>
+        <p class="case-topic">Multimodal learning</p>
+        <h1>Earnings Call Volatility Prediction</h1>
+        <p class="case-summary">I tested whether the way executives speak on earnings calls helps predict how much a stock will fluctuate after the call.</p>
+        <ul class="pc-tags" aria-label="Tools and techniques">
+          <li>PyTorch</li>
+          <li>FinBERT</li>
+          <li>wav2vec2</li>
+          <li>Praat</li>
+        </ul>
+      </div>
+      <img class="case-art" src="../assets/images/earnings-volatility.svg" alt="" width="360" height="240">
+    </header>
+
+    <div class="case-content">
+      <section>
+        <h2>The problem</h2>
+        <p>Two executives can use nearly identical language and deliver it very differently. A transcript loses changes in pitch and voice quality that could help distinguish calls followed by larger price swings.</p>
+        <h2>My approach</h2>
+        <p>I processed more than 2,000 earnings calls and used historical prices to measure volatility after each call. FinBERT encoded the transcripts, wav2vec2 represented the audio, and Praat measured acoustic features such as pitch and jitter.</p>
+        <p>I used cross-attention to relate words to speech features, then compared the resulting rankings with a model that used transcripts alone.</p>
+      </section>
+      <section class="case-result">
+        <h2>Result</h2>
+        <p>On held-out calls, the combined model achieved a <strong>Spearman rank correlation of 0.42</strong> between predicted and observed volatility, a 35% improvement over the text-only model.</p>
+        <a class="case-source" href="https://github.com/patermars/Multi-Modal-Earnings-Call-Volatility-Prediction" target="_blank" rel="noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
+    <a class="back-link" href="../index.html#projects"><span aria-hidden="true">←</span> Back to projects</a>
+  </main>
+</body>
+</html>
