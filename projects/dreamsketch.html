@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <title>DreamSketch EEG-to-Image | Aryan Kumar Sinha</title>
+  <meta name="description" content="I explored whether brain activity recorded during sleep could guide a sketch generator, using written dream reports as the link between the two.">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/projects.css">
+</head>
+<body>
+  <nav class="case-nav" aria-label="Portfolio">
+    <a class="nav-logo" href="../index.html">Aryan Kumar Sinha</a>
+    <a class="back-link" href="../index.html#projects"><span aria-hidden="true">←</span> Projects</a>
+    <button class="theme-toggle" aria-label="Dark mode" title="Toggle theme"></button>
+  </nav>
+
+  <main>
+    <header class="case-hero">
+      <div>
+        <p class="case-topic">Generative AI</p>
+        <h1>DreamSketch EEG-to-Image</h1>
+        <p class="case-summary">I explored whether brain activity recorded during sleep could guide a sketch generator, using written dream reports as the link between the two.</p>
+        <ul class="pc-tags" aria-label="Tools and techniques">
+          <li>PyTorch</li>
+          <li>ResNet-18</li>
+          <li>CLIP</li>
+          <li>Stable Diffusion</li>
+        </ul>
+      </div>
+      <img class="case-art" src="../assets/images/dreamsketch.svg" alt="" width="360" height="240">
+    </header>
+
+    <div class="case-content">
+      <section>
+        <h2>The problem</h2>
+        <p>The recordings contain electrical signals, while participants describe dreams in words. There is no reference image to compare with a generated sketch. I needed a way to test whether a recording matched its accompanying report.</p>
+        <h2>My approach</h2>
+        <p>I filtered signals from the back of the scalp and converted them into spectrograms that show how frequencies change over time. I trained a ResNet-18 encoder to map each spectrogram close to the CLIP representation of its paired report.</p>
+        <p>I then used the predicted representation to guide Stable Diffusion and checked how highly the encoder ranked the matching report among 50 candidates.</p>
+      </section>
+      <section class="case-result">
+        <h2>Result</h2>
+        <p>Mean cosine similarity reached <strong>0.69</strong>, but the correct report ranked first only 2% of the time, equal to chance for 50 candidates. The sketches remain exploratory interpretations.</p>
+        <a class="case-source" href="https://github.com/patermars/DreamSketch" target="_blank" rel="noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
+    <a class="back-link" href="../index.html#projects"><span aria-hidden="true">←</span> Back to projects</a>
+  </main>
+</body>
+</html>

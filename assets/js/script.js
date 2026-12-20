@@ -1,37 +1,6 @@
-function getNavOffset() {
-  const nav = document.getElementById('nav');
-  return nav ? nav.offsetHeight + 12 : 80;
-}
-
-function scrollToSection(id) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const top = el.getBoundingClientRect().top + window.pageYOffset - getNavOffset();
-  window.scrollTo({ top, behavior: 'smooth' });
-}
-
-window.scrollToSection = scrollToSection;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 document.getElementById('year').textContent = new Date().getFullYear();
-
-const html = document.documentElement;
-const savedTheme = localStorage.getItem('theme');
-if (savedTheme === 'dark') {
-  html.setAttribute('data-theme', 'dark');
-} else {
-  html.removeAttribute('data-theme');
-}
-
-function toggleTheme() {
-  const isDark = html.getAttribute('data-theme') === 'dark';
-  if (isDark) {
-    html.removeAttribute('data-theme');
-    localStorage.setItem('theme', 'light');
-  } else {
-    html.setAttribute('data-theme', 'dark');
-    localStorage.setItem('theme', 'dark');
-  }
-}
 
 const nav = document.getElementById('nav');
 const sections = ['home', 'about', 'projects', 'achievements'];
@@ -40,7 +9,8 @@ let lastScrollY = 0;
 
 document.querySelectorAll('[data-scroll-target]').forEach(button => {
   button.addEventListener('click', () => {
-    scrollToSection(button.dataset.scrollTarget);
+    const target = document.getElementById(button.dataset.scrollTarget);
+    target.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth' });
     if (button.closest('#mobile-menu')) {
       closeMenu();
     }
@@ -106,7 +76,7 @@ if (introScreen) {
     window.setTimeout(() => introScreen.remove(), 2100);
   };
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (location.hash || reducedMotion.matches) {
     introScreen.remove();
   } else {
     window.addEventListener('load', () => window.setTimeout(finishIntro, 700), { once: true });

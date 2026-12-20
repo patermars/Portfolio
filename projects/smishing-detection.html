@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <title>Smishing Detection System | Aryan Kumar Sinha</title>
+  <meta name="description" content="During my research internship at La Trobe University, I built a mobile tool that checks SMS messages for phishing attempts.">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/projects.css">
+</head>
+<body>
+  <nav class="case-nav" aria-label="Portfolio">
+    <a class="nav-logo" href="../index.html">Aryan Kumar Sinha</a>
+    <a class="back-link" href="../index.html#projects"><span aria-hidden="true">←</span> Projects</a>
+    <button class="theme-toggle" aria-label="Dark mode" title="Toggle theme"></button>
+  </nav>
+
+  <main>
+    <header class="case-hero">
+      <div>
+        <p class="case-topic">Natural language processing</p>
+        <h1>Smishing Detection System</h1>
+        <p class="case-summary">During my research internship at La Trobe University, I built a mobile tool that checks SMS messages for phishing attempts.</p>
+        <ul class="pc-tags" aria-label="Tools and techniques">
+          <li>NLTK</li>
+          <li>TF-IDF</li>
+          <li>TensorFlow</li>
+          <li>REST API</li>
+        </ul>
+      </div>
+      <img class="case-art" src="../assets/images/smishing-detection.svg" alt="" width="360" height="240">
+    </header>
+
+    <div class="case-content">
+      <section>
+        <h2>The problem</h2>
+        <p>A fraudulent message can look much like a routine delivery notice. The classifier had to pick up small differences in wording and return a useful warning while the reader still had the message open.</p>
+        <h2>My approach</h2>
+        <p>I compared six ways of representing message text, including TF-IDF, which highlights distinctive terms, and word embeddings, which capture similarities between words.</p>
+        <p>I evaluated neural networks alongside simpler classifiers, then connected the detection model to a mobile app through a REST API and optimized the time needed to return a prediction.</p>
+      </section>
+      <section class="case-result">
+        <h2>Result</h2>
+        <p>The research project reached <strong>98% classification accuracy</strong> across more than 50,000 SMS samples. The mobile app returned predictions in under 400 milliseconds.</p>
+        <a class="case-source" href="https://github.com/patermars/Smishing-Attack-Detection-system" target="_blank" rel="noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
+    <a class="back-link" href="../index.html#projects"><span aria-hidden="true">←</span> Back to projects</a>
+  </main>
+</body>
+</html>

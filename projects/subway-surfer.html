@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <title>Subway Surfer DDQN Agent | Aryan Kumar Sinha</title>
+  <meta name="description" content="I trained a Double Deep Q-Network (DDQN) agent to play Subway Surfer autonomously and pursue a higher score over a full run.">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/projects.css">
+</head>
+<body>
+  <nav class="case-nav" aria-label="Portfolio">
+    <a class="nav-logo" href="../index.html">Aryan Kumar Sinha</a>
+    <a class="back-link" href="../index.html#projects"><span aria-hidden="true">←</span> Projects</a>
+    <button class="theme-toggle" aria-label="Dark mode" title="Toggle theme"></button>
+  </nav>
+
+  <main>
+    <header class="case-hero">
+      <div>
+        <p class="case-topic">Reinforcement learning</p>
+        <h1>Subway Surfer DDQN Agent</h1>
+        <p class="case-summary">I trained a Double Deep Q-Network (DDQN) agent to play Subway Surfer autonomously and pursue a higher score over a full run.</p>
+        <ul class="pc-tags" aria-label="Tools and techniques">
+          <li>DDQN</li>
+          <li>TensorFlow</li>
+          <li>TensorFlow Extended</li>
+        </ul>
+      </div>
+      <img class="case-art" src="../assets/images/subway-surfer.svg" alt="" width="360" height="240">
+    </header>
+
+    <div class="case-content">
+      <section>
+        <h2>The problem</h2>
+        <p>A move that earns points immediately can leave the agent poorly positioned for the next obstacle. The agent needed to learn how each choice affected its chances of continuing the run.</p>
+        <h2>My approach</h2>
+        <p>I built a custom training environment and used DDQN to estimate the long-term reward of each available action. One network selects the next action and a separate target network estimates its value, which helps limit overly optimistic predictions.</p>
+        <p>I used TensorFlow Extended (TFX) to run training, evaluation and inference as I refined the policy.</p>
+      </section>
+      <section class="case-result">
+        <h2>Result</h2>
+        <p>The agent’s best run reached <strong>14,569,684 points</strong>.</p>
+        <a class="case-source" href="../resume.pdf#page=2" target="_blank" rel="noreferrer">View résumé (PDF) <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
+    <a class="back-link" href="../index.html#projects"><span aria-hidden="true">←</span> Back to projects</a>
+  </main>
+</body>
+</html>
