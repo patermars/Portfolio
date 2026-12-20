@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" fill="none" stroke="#173d32" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <pattern id="squares" x="54" y="40" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path fill="#76c990" stroke="none" d="M20 0h20v20H20zM0 20h20v20H0z"/>
+    </pattern>
+  </defs>
+  <rect x="51" y="37" width="180" height="180" rx="14" fill="#173d32"/>
+  <rect x="44" y="30" width="180" height="180" rx="14" fill="#fffdf4"/>
+  <rect x="54" y="40" width="160" height="160" rx="4" fill="url(#squares)" stroke-width="2"/>
+  <path d="M84 170h40v-20h-20v-40h40V94" stroke="#fffdf4" stroke-width="10"/>
+  <path d="M84 170h40v-20h-20v-40h40V94" stroke-width="4"/>
+  <g fill="#ffc464">
+    <circle cx="84" cy="170" r="7"/>
+    <circle cx="124" cy="150" r="6"/>
+    <circle cx="104" cy="110" r="6"/>
+    <path d="m134 97 10-16 10 16Z"/>
+  </g>
+  <path d="M220 63q72 1 72 125h-49l-12-86Z" fill="#55bd7a"/>
+  <path d="M255 89l13-5m-6 21 15-4m-9 23 16-3m-12 24 16-2m-14 24 16-1"/>
+  <path d="M183 185q0-22 21-43 20-19 19-38l-15 16-24 11q-8 4-14-3l-7-9q-4-6 2-12l34-40-4-21q14 2 24 16l14-13 1 20q37 21 40 116Z" fill="#fffdf4"/>
+  <path d="M223 104q-1-7 4-14m-18-12-5 4m-29 31 2-2m34 65q0-15 16-32 15-17 14-35"/>
+  <rect x="178" y="180" width="104" height="13" rx="6" fill="#55bd7a"/>
+  <path d="M180 193h100q11 0 11 16H169q0-16 11-16Z" fill="#fffdf4"/>
+  <path d="M288 31q1 17 17 18-16 1-17 18-1-17-17-18 16-1 17-18Z" fill="#ffc464"/>
+</svg>

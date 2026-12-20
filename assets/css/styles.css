@@ -484,6 +484,7 @@ button { cursor: pointer; font: inherit; border: none; background: none; }
   overflow: hidden; box-shadow: var(--shadow-soft);
   transition: opacity 0.5s, box-shadow 0.4s, transform 0.4s, background 0.3s;
 }
+.project-card.whisker { --accent: #254134, #739560; }
 .project-card.place-watch { --accent: #a855f7, #ec4899; }
 .project-card.dreamsketch { --accent: #ef4444, #f97316; }
 .project-card.earnings { --accent: #3b82f6, #06b6d4; }

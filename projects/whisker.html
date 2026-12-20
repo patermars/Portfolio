@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <title>Whisker – Neural Chess Engine | Aryan Kumar Sinha</title>
+  <meta name="description" content="How I trained Whisker on rated Lichess games, combined move prediction with chess search and made the engine playable in a browser.">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/projects.css">
+</head>
+<body>
+  <nav class="case-nav" aria-label="Portfolio">
+    <a class="nav-logo" href="../index.html">Aryan Kumar Sinha</a>
+    <a class="back-link" href="../index.html#projects"><span aria-hidden="true">←</span> Projects</a>
+    <button class="theme-toggle" aria-label="Dark mode" title="Toggle theme"></button>
+  </nav>
+
+  <main>
+    <header class="case-hero">
+      <div>
+        <p class="case-topic">Neural chess engine</p>
+        <h1>Whisker</h1>
+        <p class="case-summary">I built Whisker to learn moves from rated Lichess games and test them against an opponent’s strongest replies.</p>
+        <ul class="pc-tags" aria-label="Tools and techniques">
+          <li>Python</li>
+          <li>PyTorch</li>
+          <li>ONNX</li>
+          <li>WebGPU</li>
+        </ul>
+        <a class="case-source" href="whisker/">Play against Whisker <span aria-hidden="true">→</span></a>
+      </div>
+      <img class="case-art" src="../assets/images/whisker.svg" alt="" width="360" height="240">
+    </header>
+
+    <div class="case-content">
+      <section>
+        <h2>The problem</h2>
+        <p>Taking an undefended rook looks tempting until you see that your opponent can deliver checkmate on the next move. I wanted Whisker to catch traps like this with just one second to search on each turn.</p>
+        <h2>My approach</h2>
+        <p>I trained a PyTorch network with two outputs. The policy head learns to rank moves from the players’ choices. The value head learns from game results to estimate how favorable a position is for the side to move.</p>
+        <p>My Python engine checks for mate in one, then searches the most promising moves first. It uses alpha-beta pruning to skip lines that can’t change its choice and reuses positions it has already evaluated.</p>
+        <p>I exported the network to ONNX so you can play against it in your browser. The model runs on your GPU through WebGPU or falls back to your CPU.</p>
+      </section>
+      <section class="case-result">
+        <h2>Result</h2>
+        <p>Whisker’s highest-ranked legal move matched the human player’s choice in <strong>45.03% of validation positions</strong>.</p>
+        <p>When I compared the browser model with the original PyTorch model, both ranked the same move first in <strong>all 119 test positions</strong>.</p>
+        <a class="case-source" href="https://github.com/patermars/Whisker" target="_blank" rel="noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
+    <a class="back-link" href="../index.html#projects"><span aria-hidden="true">←</span> Back to projects</a>
+  </main>
+</body>
+</html>
