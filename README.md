@@ -18,6 +18,10 @@ Run `python3 -m http.server 8000 --bind 127.0.0.1` from this directory and open 
 - `assets/models/whisker/` contains the versioned ONNX model.
 - `resume.pdf` and `CNAME` stay at the root to preserve the résumé URL and custom domain.
 
+## SG Place Watch
+
+The [demo map](http://127.0.0.1:8000/projects/sg-place-watch/) uses the original SG Place Watch template under its [MIT license](projects/sg-place-watch/SG-PWATCH-LICENSE.txt). It reads saved restaurant data directly in the browser. The scores and closure locations are examples. To refresh the demo, copy SG-PWatch’s `output/results.json` to `projects/sg-place-watch/results.json` and update the date in the adjacent `index.html`.
+
 ## Play Whisker
 
 Open the [Whisker case study](http://127.0.0.1:8000/projects/whisker.html) using the preview above and choose **Play against Whisker** to open the [board](http://127.0.0.1:8000/projects/whisker/). Select a clock and a side, then choose **Start game**. As White, try **e2** followed by **e4**. You can click, drag, tap, or use the arrow keys and Enter. Select another move during Whisker’s turn to queue a premove. Use **Save PGN** after the game and the file icon to replay a game. Refreshing the page clears the current game.

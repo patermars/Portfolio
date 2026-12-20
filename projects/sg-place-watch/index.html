@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SG Place Watch | Demo map</title>
+<meta name="description" content="Explore the SG Place Watch demo for Singapore restaurants, with sample scores and closure flags.">
+
+<!-- Font -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+
+<!-- Leaflet -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo-dot">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+    </div>
+    SG Place Watch
+  </div>
+
+  <nav class="top-nav">
+    <button class="active" id="map-view" title="Show all locations">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3ZM9 3v15m6-12v15"/></svg>
+      Map View
+    </button>
+    <button id="open-places" aria-haspopup="dialog" disabled>
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h.2M11 8h6M7 12h.2M11 12h6M7 16h.2M11 16h6"/></svg>
+      Place list
+    </button>
+    <a href="results.json" download>
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 3v12"/></svg>
+      Results JSON
+    </a>
+  </nav>
+
+  <div class="nav-right">
+    <div class="stats-strip">
+      <div class="stat stat-new">
+        <div class="stat-dot"></div>
+        <span id="stat-new">— NEW</span>
+      </div>
+      <div class="stat stat-closed">
+        <div class="stat-dot"></div>
+        <span id="stat-closed">— FLAGGED</span>
+      </div>
+      <div class="stat stat-date" title="Saved output with sample scores and closure locations">
+        Demo data <time datetime="2026-03-27">27 Mar 2026</time>
+      </div>
+    </div>
+    <a class="btn-project" href="../sg-place-watch.html">← Case study</a>
+  </div>
+</header>
+
+<main class="shell">
+
+  <!-- Map -->
+  <section class="map-area">
+    <div class="map-toggle" aria-label="Map layers" role="group" hidden>
+      <button class="active-new" id="toggle-new" aria-pressed="true">● New Places</button>
+      <button id="toggle-closed" aria-pressed="false">× Closure Flags</button>
+    </div>
+
+    <div id="leaflet-map" role="region" aria-label="Map of Singapore detections"></div>
+    <div id="map-empty-state" role="status">Loading saved results…</div>
+
+    <div class="closed-log" id="closed-log" hidden>
+      <button type="button" class="log-header" aria-expanded="true" aria-controls="log-table">
+        <span class="log-heading">
+          <svg class="icon warn-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 1.5 21h21ZM12 10v4m0 3v.1"/></svg>
+          Closure examples
+        </span>
+        <span class="log-updated" id="log-updated"></span>
+        <svg class="icon log-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg>
+      </button>
+      <div class="log-table-wrap" id="log-table">
+        <table class="log-table">
+          <thead>
+            <tr>
+              <th>Entity Name</th>
+              <th>Location</th>
+              <th>Signals</th>
+              <th>Confidence</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="closed-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Right Sidebar -->
+  <aside class="sidebar hidden" id="sidebar" aria-labelledby="sidebar-title">
+    <div class="sidebar-hero">
+      <div class="hero-meta">
+        <span class="hero-badge" id="sidebar-badge"></span>
+        <h2 class="hero-title" id="sidebar-title"></h2>
+      </div>
+      <button class="sidebar-close" aria-label="Close place details">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg>
+      </button>
+    </div>
+
+    <!-- Body -->
+    <div class="sidebar-body" id="sidebar-body">
+      <label id="place-picker" hidden>
+        <span id="picker-label"></span>
+        <select id="location-places"></select>
+      </label>
+      <dl id="sb-report"></dl>
+      <div class="cta-row">
+        <a class="btn-primary" id="sb-osm-btn" target="_blank" rel="noreferrer">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3ZM9 3v15m6-12v15"/></svg>
+          View on OSM
+        </a>
+        <a class="btn-primary" id="sb-google-btn" target="_blank" rel="noreferrer">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          Search Google
+        </a>
+      </div>
+    </div>
+  </aside>
+
+</main>
+
+<dialog class="poi-modal" id="poi-modal" aria-labelledby="list-title">
+    <div class="modal-header">
+      <h3 id="list-title">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg>
+        Place list
+      </h3>
+      <button class="icon-btn" aria-label="Close place list">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg>
+      </button>
+    </div>
+    <div class="poi-toolbar">
+      <input id="poi-search" class="poi-search" type="search" aria-label="Search by place, address or decision" placeholder="Search results…" autofocus/>
+      <div id="poi-count" class="poi-count" aria-live="polite"></div>
+    </div>
+    <div class="poi-table-wrap">
+      <table class="poi-table">
+        <thead>
+          <tr><th>Entity Name</th><th>Location</th><th>Status</th><th>Confidence</th><th>Recommendation</th><th>Action</th></tr>
+        </thead>
+        <tbody id="poi-tbody"></tbody>
+      </table>
+    </div>
+    <form class="modal-footer" method="dialog">
+      <span class="modal-status">Sample scores and closure flags</span>
+      <button class="btn-close-modal">Close</button>
+    </form>
+</dialog>
+</body>
+</html>
